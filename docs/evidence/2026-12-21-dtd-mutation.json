@@ -1,0 +1,28 @@
+{
+  "source_sha256": "0618a3ce2e39d247c183a4e94ecb794392b0fd5b26b1cc86784b231d5e270020",
+  "mutation": "Remove DTD rejection arm; otherwise valid empty RDF document must then make the guard test fail.",
+  "command": [
+    "cargo",
+    "+1.88",
+    "test",
+    "--offline",
+    "--locked",
+    "--test",
+    "parsing",
+    "dtd_is_rejected_even_without_any_entity_use",
+    "--",
+    "--exact"
+  ],
+  "red": {
+    "exit_code": 101,
+    "stdout": "\nrunning 1 test\ntest dtd_is_rejected_even_without_any_entity_use ... FAILED\n\nfailures:\n\n---- dtd_is_rejected_even_without_any_entity_use stdout ----\n\nthread 'dtd_is_rejected_even_without_any_entity_use' panicked at crates/ermya-rdf-xml/tests/parsing.rs:212:56:\ncalled `Result::unwrap_err()` on an `Ok` value: []\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    dtd_is_rejected_even_without_any_entity_use\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s\n\n",
+    "stderr": "   Compiling ermya-rdf-xml v0.1.0 (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.41s\n     Running tests/parsing.rs (target/debug/deps/parsing-e0aa921165219869)\nerror: test failed, to rerun pass `--test parsing`\n"
+  },
+  "green": {
+    "exit_code": 0,
+    "stdout": "\nrunning 1 test\ntest dtd_is_rejected_even_without_any_entity_use ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s\n\n",
+    "stderr": "   Compiling ermya-rdf-xml v0.1.0 (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.81s\n     Running tests/parsing.rs (target/debug/deps/parsing-e0aa921165219869)\n"
+  },
+  "restored": true,
+  "harness_correction": "An initial invocation selected xml_guards_use_otherwise_valid_rdf_documents, which does not exercise DTDs. This invocation selects the dedicated DTD test."
+}

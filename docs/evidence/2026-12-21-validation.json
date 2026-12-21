@@ -1,0 +1,83 @@
+{
+  "source_commit": "0ef1f3e5925179992e053dbeaa7f75a5dadf595d",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "+1.88",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--offline",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "    Checking ermya-rdf-xml v0.1.0 (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "stdout": "\nrunning 1 test\ntest iri::tests::rfc3986_resolution_examples ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 11 tests\ntest inherited_language_can_be_reset_and_datatype_preserves_lexical_value ... ok\ntest limits_reject_whole_documents ... ok\ntest ordinal_properties_and_property_attributes ... ok\ntest xml_literal_canonicalization_does_not_change_explicit_typed_literals ... ok\ntest collection_resource_reification_and_shared_blank_nodes ... ok\ntest dtd_is_rejected_even_without_any_entity_use ... ok\ntest entity_and_line_ending_normalization_preserves_character_references ... ok\ntest serializer_preserves_named_nodes_and_explicit_literals ... ok\ntest external_base_and_nested_relative_xml_base ... ok\ntest malformed_xml_and_invalid_rdf_are_rejected ... ok\ntest xml_literal_keeps_used_namespaces_and_canonical_attribute_order ... ok\n\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n\nrunning 5 tests\ntest type_iri_ending_in_slash_is_a_resource_not_a_tag ... ok\ntest blank_node_labels_are_valid_xml_names_and_keep_identity ... ok\ntest invalid_xml_characters_and_unrepresentable_predicates_fail ... ok\ntest output_limit_includes_escaping_and_document_envelope ... ok\ntest namespace_split_preserves_complete_percent_escape ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 7 tests\ntest malformed_xml_errors_have_locations_after_eol_normalization ... ok\ntest raw_cdata_terminator_is_invalid_but_entity_assembled_text_is_valid ... ok\ntest declaration_pseudoattributes_are_ordered_unique_and_closed ... ok\ntest processing_instruction_targets_follow_xml_name_grammar ... ok\ntest attribute_separators_are_required_for_elements_and_declarations ... ok\ntest raw_less_than_in_attributes_is_rejected_before_unescaping ... ok\ntest xml_guards_use_otherwise_valid_rdf_documents ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling ermya-rdf-xml v0.1.0 (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.50s\n     Running unittests src/lib.rs (target/debug/deps/ermya_rdf_xml-f81a2687ab6d8e37)\n     Running tests/parsing.rs (target/debug/deps/parsing-e0aa921165219869)\n     Running tests/serialization.rs (target/debug/deps/serialization-d1ef2c0c27342ee2)\n     Running tests/xml_well_formedness.rs (target/debug/deps/xml_well_formedness-a4d2e68265bd5216)\n   Doc-tests ermya_rdf_xml\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88",
+        "package",
+        "--list",
+        "--allow-dirty",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "stdout": ".cargo_vcs_info.json\nCargo.lock\nCargo.toml\nCargo.toml.orig\nexamples/codec.rs\nsrc/iri.rs\nsrc/lib.rs\nsrc/names.rs\nsrc/parser.rs\nsrc/serializer.rs\nsrc/xml.rs\nsrc/xml_literal.rs\ntests/parsing.rs\ntests/serialization.rs\ntests/xml_well_formedness.rs\n",
+      "stderr": "warning: manifest has no documentation, homepage or repository.\nSee https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info.\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.88",
+        "package",
+        "--list",
+        "--allow-dirty",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "stdout": ".cargo_vcs_info.json\nCargo.lock\nCargo.toml\nCargo.toml.orig\nLICENSE\nexamples/codec.rs\nsrc/iri.rs\nsrc/lib.rs\nsrc/names.rs\nsrc/parser.rs\nsrc/serializer.rs\nsrc/xml.rs\nsrc/xml_literal.rs\ntests/parsing.rs\ntests/serialization.rs\ntests/xml_well_formedness.rs\n",
+      "stderr": "warning: manifest has no documentation, homepage or repository.\nSee https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info.\n",
+      "purpose": "Confirm root MIT license is included after adding package license-file metadata."
+    }
+  ],
+  "rust_tests": 24,
+  "ci": "Remote CI not executed",
+  "full_corpus": "Not executed",
+  "mutation": "2026-12-21-dtd-mutation.json",
+  "kripteia_exit_code": 0,
+  "final_metadata_delta": "crates/ermya-rdf-xml/Cargo.toml adds license-file; Rust source unchanged from source_commit."
+}

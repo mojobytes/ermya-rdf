@@ -1,0 +1,10 @@
+{
+  "command": "cargo +1.88 test --offline --locked --test xml_well_formedness",
+  "observed_exit_code": 101,
+  "failed_tests": 4,
+  "failure": "All four rejection assertions received Ok; no compilation or setup failure",
+  "sources": {
+    "crates/ermya-rdf-xml/src/xml.rs": "40c7afbe0b831b742766ddaf505ef055c92f27d8f487f6e4503d58f34c81eeaf",
+    "crates/ermya-rdf-xml/tests/xml_well_formedness.rs": "4b8ed37fb2b48a3678cad48404daf9a61d8c526f187d60b3e95c142f07c277e8"
+  }
+}

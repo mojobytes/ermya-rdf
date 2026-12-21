@@ -1,0 +1,93 @@
+## Calidad de Tests (Kripteia)
+
+=== Kripteia Test Quality Report ===
+Overall Score: 98 | Tests: 24 | Files: 4
+
+--- Files ---
+Path                                                          Tests  Score
+--------------------------------------------------------------------------
+...mya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/src/iri.rs        1     80
+...osystem/ermya-rdf/crates/ermya-rdf-xml/tests/parsing.rs       11     99
+...m/ermya-rdf/crates/ermya-rdf-xml/tests/serialization.rs        5    100
+...a-rdf/crates/ermya-rdf-xml/tests/xml_well_formedness.rs        7     99
+
+--- Worst Offenders ---
+  rfc3986_resolution_examples (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/src/iri.rs:120) - Score: 80
+    - Test 'rfc3986_resolution_examples' has low assert-to-setup ratio (4%): 1 asserts vs 27 setup lines
+    - Test 'rfc3986_resolution_examples' does not call any production code
+  malformed_xml_and_invalid_rdf_are_rejected (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/parsing.rs:179) - Score: 90
+    - Test 'malformed_xml_and_invalid_rdf_are_rejected' has low assert-to-setup ratio (10%): 1 asserts vs 9 setup lines
+  declaration_pseudoattributes_are_ordered_unique_and_closed (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/xml_well_formedness.rs:63) - Score: 90
+    - Test 'declaration_pseudoattributes_are_ordered_unique_and_closed' has low assert-to-setup ratio (17%): 3 asserts vs 15 setup lines
+  external_base_and_nested_relative_xml_base (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/parsing.rs:17) - Score: 100
+    i Test 'external_base_and_nested_relative_xml_base' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'external_base_and_nested_relative_xml_base' has multiple assertions without diagnostic messages
+  inherited_language_can_be_reset_and_datatype_preserves_lexical_value (/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/parsing.rs:39) - Score: 100
+    i Test 'inherited_language_can_be_reset_and_datatype_preserves_lexical_value' has multiple assertions without diagnostic messages
+
+--- Details ---
+/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/src/iri.rs:
+  rfc3986_resolution_examples (line 120) - Score: 80
+    - Test 'rfc3986_resolution_examples' has low assert-to-setup ratio (4%): 1 asserts vs 27 setup lines
+    - Test 'rfc3986_resolution_examples' does not call any production code
+
+/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/parsing.rs:
+  external_base_and_nested_relative_xml_base (line 17) - Score: 100
+    i Test 'external_base_and_nested_relative_xml_base' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'external_base_and_nested_relative_xml_base' has multiple assertions without diagnostic messages
+  inherited_language_can_be_reset_and_datatype_preserves_lexical_value (line 39) - Score: 100
+    i Test 'inherited_language_can_be_reset_and_datatype_preserves_lexical_value' has multiple assertions without diagnostic messages
+  xml_literal_canonicalization_does_not_change_explicit_typed_literals (line 56) - Score: 100
+    i Test 'xml_literal_canonicalization_does_not_change_explicit_typed_literals' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'xml_literal_canonicalization_does_not_change_explicit_typed_literals' has multiple assertions without diagnostic messages
+  xml_literal_keeps_used_namespaces_and_canonical_attribute_order (line 74) - Score: 100
+    i Test 'xml_literal_keeps_used_namespaces_and_canonical_attribute_order' asserts against a hardcoded constant instead of a computed expected value
+  collection_resource_reification_and_shared_blank_nodes (line 87) - Score: 100
+    i Test 'collection_resource_reification_and_shared_blank_nodes' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'collection_resource_reification_and_shared_blank_nodes' has multiple assertions without diagnostic messages
+    i Test 'collection_resource_reification_and_shared_blank_nodes' uses .unwrap() which silently discards error information
+  ordinal_properties_and_property_attributes (line 110) - Score: 100
+    i Test 'ordinal_properties_and_property_attributes' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'ordinal_properties_and_property_attributes' has multiple assertions without diagnostic messages
+  entity_and_line_ending_normalization_preserves_character_references (line 124) - Score: 100
+    i Test 'entity_and_line_ending_normalization_preserves_character_references' has multiple assertions without diagnostic messages
+  limits_reject_whole_documents (line 141) - Score: 100
+    i Test 'limits_reject_whole_documents' has multiple assertions without diagnostic messages
+  malformed_xml_and_invalid_rdf_are_rejected (line 179) - Score: 90
+    - Test 'malformed_xml_and_invalid_rdf_are_rejected' has low assert-to-setup ratio (10%): 1 asserts vs 9 setup lines
+  serializer_preserves_named_nodes_and_explicit_literals (line 201) - Score: 100
+    i Test 'serializer_preserves_named_nodes_and_explicit_literals' uses .unwrap() which silently discards error information
+
+/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/serialization.rs:
+  type_iri_ending_in_slash_is_a_resource_not_a_tag (line 9) - Score: 100
+    i Test 'type_iri_ending_in_slash_is_a_resource_not_a_tag' has multiple assertions without diagnostic messages
+    i Test 'type_iri_ending_in_slash_is_a_resource_not_a_tag' uses .unwrap() which silently discards error information
+  output_limit_includes_escaping_and_document_envelope (line 21) - Score: 100
+    i Test 'output_limit_includes_escaping_and_document_envelope' has multiple assertions without diagnostic messages
+    i Test 'output_limit_includes_escaping_and_document_envelope' uses .unwrap() which silently discards error information
+  blank_node_labels_are_valid_xml_names_and_keep_identity (line 63) - Score: 100
+    i Test 'blank_node_labels_are_valid_xml_names_and_keep_identity' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'blank_node_labels_are_valid_xml_names_and_keep_identity' uses .unwrap() which silently discards error information
+  invalid_xml_characters_and_unrepresentable_predicates_fail (line 71) - Score: 100
+    i Test 'invalid_xml_characters_and_unrepresentable_predicates_fail' has multiple assertions without diagnostic messages
+  namespace_split_preserves_complete_percent_escape (line 98) - Score: 100
+    i Test 'namespace_split_preserves_complete_percent_escape' has multiple assertions without diagnostic messages
+    i Test 'namespace_split_preserves_complete_percent_escape' uses .unwrap() which silently discards error information
+
+/home/santi/repos/MojoBytes/ermya-ecosystem/ermya-rdf/crates/ermya-rdf-xml/tests/xml_well_formedness.rs:
+  raw_cdata_terminator_is_invalid_but_entity_assembled_text_is_valid (line 35) - Score: 100
+    i Test 'raw_cdata_terminator_is_invalid_but_entity_assembled_text_is_valid' asserts against a hardcoded constant instead of a computed expected value
+    i Test 'raw_cdata_terminator_is_invalid_but_entity_assembled_text_is_valid' uses .unwrap() which silently discards error information
+  declaration_pseudoattributes_are_ordered_unique_and_closed (line 63) - Score: 90
+    - Test 'declaration_pseudoattributes_are_ordered_unique_and_closed' has low assert-to-setup ratio (17%): 3 asserts vs 15 setup lines
+  xml_guards_use_otherwise_valid_rdf_documents (line 92) - Score: 100
+    i Test 'xml_guards_use_otherwise_valid_rdf_documents' uses .unwrap() which silently discards error information
+  malformed_xml_errors_have_locations_after_eol_normalization (line 121) - Score: 100
+    i Test 'malformed_xml_errors_have_locations_after_eol_normalization' has multiple assertions without diagnostic messages
+
+
+## Analisis de Seguridad (Kripteia Security)
+
+=== Kripteia Security Analysis ===
+
+No security issues found.

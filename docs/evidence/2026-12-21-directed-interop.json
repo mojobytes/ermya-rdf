@@ -1,0 +1,177 @@
+{
+  "scope": "directed original fixtures; not full W3C corpus or Enterprise acceptance",
+  "jena_version": "6.4.0",
+  "jena_writer": {
+    "format": "RDFXML_PLAIN",
+    "blockRules": "parseTypeLiteralPropertyElt"
+  },
+  "binary_sha256": "8737fb819c50bf7aa1044ac82f7a936d7eb69017c1ced9ca60fc80520b2ab2c3",
+  "sources": {
+    "Cargo.toml": "6441405f2f51676af398965621615e5746b74ca38de730d4526bd97aef715387",
+    "Cargo.lock": "49a78d3d1b1e0f50d9939387551528a39efd42566e035d3d08dfa4cb80999ff7",
+    "crates/ermya-rdf-xml/examples/codec.rs": "6858462b634275ae182be7d23f2d9f2a9b4750a12f894a686e905c5d5dfcbfbf",
+    "crates/ermya-rdf-xml/src/iri.rs": "7beacdeb4c53fe0c6b96ee21807444ec153535d37f00dc3c1bdac9da3efa25a6",
+    "crates/ermya-rdf-xml/src/lib.rs": "a7c170bdf9904e80099aebd46d0acab96093a34c25a5c959de8057ac273362df",
+    "crates/ermya-rdf-xml/src/names.rs": "2d9648e818e78c607aca09389406761c8d7741fd1209a2e378d84ea50fc8da62",
+    "crates/ermya-rdf-xml/src/parser.rs": "d7179ac28de0c524edaad7b44bc4c2eb3d778073e62a2f49d7e0714d2f11a9e1",
+    "crates/ermya-rdf-xml/src/serializer.rs": "25d5d02a5ba33c1b8dad1f450560112f1c77398815e356bd79a0da4047712791",
+    "crates/ermya-rdf-xml/src/xml.rs": "0618a3ce2e39d247c183a4e94ecb794392b0fd5b26b1cc86784b231d5e270020",
+    "crates/ermya-rdf-xml/src/xml_literal.rs": "129a23e8d73668933641ae8563a44846883de1dbcddbda57478d925b2644ce38",
+    "crates/ermya-rdf-xml/tests/parsing.rs": "91db3b220eaac8a948ad9de780817b421e247257e9156f3fd983f4f9fabfee82",
+    "crates/ermya-rdf-xml/tests/serialization.rs": "686baed229101f095ae9ed0bcdb91355c5cb5f921e4845a4add6113c6ca4ad32",
+    "crates/ermya-rdf-xml/tests/xml_well_formedness.rs": "0a05e49f7fac1c98a06b0d9fa72b3c0aac98a6d8e572ddb95497373c5477377d",
+    "scripts/check_interop.py": "3689e0511647fbf66c57477d528061beee36080fe4af7f315e1fb963ab6a5400",
+    "dev-tools/RdfReference.java": "aef15e51416ee3b9d80ca437f2a7874664b847002c6fa78e297bce6c5d53f8ca"
+  },
+  "cases": [
+    {
+      "case": "relative_base",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "type_trailing_slash",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "xml_literal",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "xml_literal_reified",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "explicit_xml_literal",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "typed_lexical",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "language_and_escaping",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "collection_shared_blank",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "resource_and_reification",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "property_attributes",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "percent_encoded_predicate",
+      "reference_ok": true,
+      "codec_ok": true,
+      "equivalence": {
+        "parse": true,
+        "inverse": true,
+        "forward": true
+      },
+      "status": "pass"
+    },
+    {
+      "case": "conflicting_subject",
+      "reference_ok": false,
+      "codec_ok": false,
+      "status": "pass",
+      "reference_accepts_negative": false
+    },
+    {
+      "case": "duplicate_id",
+      "reference_ok": true,
+      "codec_ok": false,
+      "status": "pass",
+      "reference_accepts_negative": true
+    },
+    {
+      "case": "resource_with_content",
+      "reference_ok": false,
+      "codec_ok": false,
+      "status": "pass",
+      "reference_accepts_negative": false
+    },
+    {
+      "case": "undeclared_prefix",
+      "reference_ok": false,
+      "codec_ok": false,
+      "status": "pass",
+      "reference_accepts_negative": false
+    }
+  ]
+}
