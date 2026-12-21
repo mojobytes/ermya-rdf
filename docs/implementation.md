@@ -14,9 +14,8 @@ need justifies replacing them. The initial name is ermya-rdf-xml.
 5. Enterprise integration preserving its API and transactional import contract.
 6. Full acceptance corpus only after both #90 and #91 correction reviews pass.
 
-No release, remote repository creation or crates.io publication is authorized
-by this initialization. Enterprise continues using its pinned provider until
-the replacement passes the integration gates.
+The initial public version is 0.1.0. Enterprise continues using its pinned
+provider until the replacement passes the integration gates.
 
 ## Contract
 

@@ -3,8 +3,8 @@
 Independent MIT-licensed Rust RDF libraries. The first crate is
 `ermya-rdf-xml`, an original RDF/XML codec under development.
 
-The current package is unpublished. Its name and API may change before its
-first release. It does not depend on ErmyaGraph or `oxrdfxml`.
+The crate has a provisional name and a pre-1.0 API. Add it to a Rust project
+with `cargo add ermya-rdf-xml@0.1.0`.
 
 The existing `oxrdf` data model and `quick-xml` XML tokenizer are reused.
 Future model and Turtle crates are possibilities, not workspace placeholders.
