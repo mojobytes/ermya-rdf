@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/ermya-rdf-xml"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+oxrdf = "=0.3.6"
+quick-xml = "=0.42.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
