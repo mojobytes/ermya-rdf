@@ -1,4 +1,7 @@
-use crate::{Error, Limits, names};
+use crate::{
+    Error, Limits, names,
+    xml::{XML, XMLNS},
+};
 use oxrdf::{NamedNode, NamedOrBlankNode, Term, Triple};
 use std::collections::HashMap;
 
@@ -60,7 +63,10 @@ pub fn serialize(triples: &[Triple], limits: Limits) -> Result<String, Error> {
         let local_start = predicate[boundary..]
             .char_indices()
             .find(|(position, c)| {
-                names::start(*c) && NamedNode::new(&predicate[..boundary + position]).is_ok()
+                let namespace = &predicate[..boundary + position];
+                names::start(*c)
+                    && !matches!(namespace, XML | XMLNS)
+                    && NamedNode::new(namespace).is_ok()
             })
             .map(|(position, _)| boundary + position)
             .ok_or_else(|| Error::new("predicate has no XML QName decomposition"))?;

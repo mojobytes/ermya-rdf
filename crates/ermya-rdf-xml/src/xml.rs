@@ -7,7 +7,7 @@ use quick_xml::{
 use std::collections::{BTreeMap, HashSet};
 
 pub(crate) const XML: &str = "http://www.w3.org/XML/1998/namespace";
-const XMLNS: &str = "http://www.w3.org/2000/xmlns/";
+pub(crate) const XMLNS: &str = "http://www.w3.org/2000/xmlns/";
 pub(crate) type Namespaces = BTreeMap<String, String>;
 #[derive(Clone)]
 pub(crate) struct Element {

@@ -1,4 +1,4 @@
-use ermya_rdf_xml::{Limits, serialize};
+use ermya_rdf_xml::{Limits, parse, serialize};
 use oxrdf::{BlankNode, Literal, NamedNode, Triple};
 
 fn iri(value: &str) -> NamedNode {
@@ -112,5 +112,23 @@ fn namespace_split_preserves_complete_percent_escape() {
             }
         )
         .is_err()
+    );
+}
+
+#[test]
+fn predicate_split_avoids_the_reserved_xmlns_namespace() {
+    let input = r#"<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+        xmlns:e="http://www.w3.org/2000/xmlns/f">
+        <rdf:Description rdf:about="https://example.test/s"><e:oo>value</e:oo></rdf:Description>
+    </rdf:RDF>"#;
+    let expected = parse(input, None, Limits::default()).unwrap();
+    assert_eq!(
+        expected[0].predicate.as_str(),
+        "http://www.w3.org/2000/xmlns/foo"
+    );
+    let serialized = serialize(&expected, Limits::default()).unwrap();
+    assert_eq!(
+        parse(&serialized, None, Limits::default()).unwrap(),
+        expected
     );
 }
