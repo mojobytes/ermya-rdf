@@ -1,0 +1,52 @@
+name: Rust CI and crates.io
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the version in Cargo.toml to crates.io
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.88.0 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.88.0 fmt --all -- --check
+      - run: cargo +1.88.0 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.88.0 test --workspace --locked
+      - run: cargo +1.88.0 package --package ermya-rdf-xml --locked
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: crates-io
+    concurrency:
+      group: crates-io-publish
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.88.0 --profile minimal
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo '::error::Set CARGO_REGISTRY_TOKEN in the crates-io environment.'
+            exit 1
+          fi
+          cargo +1.88.0 publish --package ermya-rdf-xml --locked
