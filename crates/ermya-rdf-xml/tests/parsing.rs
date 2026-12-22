@@ -1,16 +1,67 @@
 use ermya_rdf_xml::{Limits, parse, serialize};
-use oxrdf::{NamedNode, Term};
+use oxrdf::{Literal, NamedNode, Term, Triple};
 const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 fn document(body: &str) -> String {
     format!("<rdf:RDF xmlns:rdf=\"{RDF}\" xmlns:e=\"https://example.test/\">{body}</rdf:RDF>")
 }
-fn graph(body: &str) -> Vec<oxrdf::Triple> {
+fn graph(body: &str) -> Vec<Triple> {
     parse(
         &document(body),
         Some("https://example.test/docs/input.rdf"),
         Limits::default(),
     )
     .unwrap()
+}
+
+#[test]
+fn w3c_unrecognised_xml_attributes_test002() {
+    let input = include_str!("fixtures/w3c/unrecognised-xml-attributes/test002.rdf");
+    let base =
+        "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-xml/unrecognised-xml-attributes/test002.rdf";
+    let triples = parse(input, Some(base), Limits::default()).unwrap();
+
+    assert_eq!(
+        triples,
+        [Triple::new(
+            NamedNode::new("http://example.org/thing").unwrap(),
+            NamedNode::new("http://example.org/schema#prop1").unwrap(),
+            Literal::new_simple_literal("stuff"),
+        )]
+    );
+}
+
+#[test]
+fn mixed_case_reserved_unprefixed_attributes_are_ignored() {
+    let triples = graph(r#"<rdf:Description rdf:about="urn:s" XmLnewthing="value"/>"#);
+    assert!(triples.is_empty());
+}
+
+#[test]
+fn attributes_with_mixed_case_reserved_prefixes_are_ignored() {
+    let triples = graph(
+        r#"<rdf:Description rdf:about="urn:s" xmlns:XmLext="https://example.test/extension/" XmLext:flag="value"/>"#,
+    );
+    assert!(triples.is_empty(), "{triples:?}");
+}
+
+#[test]
+fn xml_at_the_start_of_a_nonreserved_prefixed_local_name_is_kept() {
+    let triples = graph(r#"<rdf:Description rdf:about="urn:s" e:xmlnewthing="value"/>"#);
+    assert_eq!(
+        triples,
+        [Triple::new(
+            NamedNode::new("urn:s").unwrap(),
+            NamedNode::new("https://example.test/xmlnewthing").unwrap(),
+            Literal::new_simple_literal("value"),
+        )]
+    );
+}
+
+#[test]
+fn ordinary_unprefixed_attributes_are_rejected() {
+    let input = document(r#"<rdf:Description rdf:about="urn:s" newthing="value"/>"#);
+    let error = parse(&input, None, Limits::default()).unwrap_err();
+    assert_eq!(error.message, "RDF names require a namespace");
 }
 
 #[test]

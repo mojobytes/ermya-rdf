@@ -374,11 +374,11 @@ impl Parser<'_> {
 fn attributes(node: &Element, context: &Context) -> Result<HashMap<String, String>, Error> {
     let mut result = HashMap::new();
     for (name, value) in &node.attrs {
-        if name == "xmlns" || name.starts_with("xmlns:") {
-            continue;
-        }
-        let (namespace, _) = xml::expanded(name, &context.namespaces, true)?;
-        if namespace == XML {
+        // RDF/XML reserves names whose prefix, or unprefixed local name, starts with "xml".
+        if name
+            .get(..3)
+            .is_some_and(|start| start.eq_ignore_ascii_case("xml"))
+        {
             continue;
         }
         result.insert(context.name(name, true)?, value.clone());
