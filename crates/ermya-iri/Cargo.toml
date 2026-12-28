@@ -1,0 +1,11 @@
+[package]
+name = "ermya-iri"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Internationalized Resource Identifier reference resolution"
+repository = "https://github.com/mojobytes/ermya-rdf"
+
+[lints]
+workspace = true

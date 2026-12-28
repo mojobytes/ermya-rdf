@@ -29,6 +29,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "ermya-iri"
+version = "0.1.0"
+
+[[package]]
 name = "ermya-rdf-xml"
 version = "0.1.2"
 dependencies = [

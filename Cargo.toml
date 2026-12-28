@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/ermya-rdf-xml"]
+members = ["crates/ermya-iri", "crates/ermya-rdf-xml"]
 
 [workspace.package]
 version = "0.1.2"
