@@ -10,10 +10,6 @@ on:
         description: Publish the version in Cargo.toml (false checks authentication only)
         type: boolean
         default: false
-      publish_iri_0_1_0:
-        description: Bootstrap ermya-iri 0.1.0 on crates.io
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -34,7 +30,7 @@ jobs:
       - run: cargo +1.88.0 package --package ermya-iri --locked
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.publish_iri_0_1_0
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: check
     permissions:
       contents: read
@@ -58,28 +54,3 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-auth.outputs.token }}
         run: cargo +1.88.0 publish --package ermya-rdf-xml --locked
-
-  publish-iri-0-1-0:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_iri_0_1_0 && !inputs.publish
-    needs: check
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    environment: crates-io
-    concurrency:
-      group: crates-io-publish
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: rustup toolchain install 1.88.0 --profile minimal
-      - name: Verify the initial crate version
-        run: |
-          version=$(cargo +1.88.0 pkgid --locked --package ermya-iri)
-          case "$version" in
-            *'#0.1.0'|*'#ermya-iri@0.1.0') ;;
-            *) exit 1 ;;
-          esac
-      - name: Publish ermya-iri to crates.io
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        run: cargo +1.88.0 publish --package ermya-iri --locked
