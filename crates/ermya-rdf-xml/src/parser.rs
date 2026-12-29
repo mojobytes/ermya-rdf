@@ -4,7 +4,7 @@ use crate::{
     xml_literal,
 };
 use oxrdf::{BlankNode, Literal, NamedNode, NamedOrBlankNode, Term, Triple};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 
 #[derive(Clone, Default)]
@@ -66,6 +66,23 @@ impl Context {
 /// to this parse invocation. XMLLiteral parseType content uses exclusive
 /// namespace rendering with comments; explicitly typed literals are preserved.
 pub fn parse(input: &str, base_iri: Option<&str>, limits: Limits) -> Result<Vec<Triple>, Error> {
+    parse_with_guard(input, base_iri, limits, |_| Ok(()))
+}
+
+/// Parse RDF/XML with a caller check before retaining each emitted triple.
+///
+/// The callback sees triples in emission order, including duplicates. Property
+/// attributes on a node are emitted in expanded-name order.
+///
+/// # Errors
+/// Returns the same errors as [`parse`], or the callback's diagnostic if it
+/// rejects a triple. Rejection stops emission and returns no partial graph.
+pub fn parse_with_guard(
+    input: &str,
+    base_iri: Option<&str>,
+    limits: Limits,
+    guard: impl FnMut(&Triple) -> Result<(), String>,
+) -> Result<Vec<Triple>, Error> {
     if let Some(base) = base_iri {
         NamedNode::new(base).map_err(|e| Error::new(e.to_string()))?;
     }
@@ -84,6 +101,7 @@ pub fn parse(input: &str, base_iri: Option<&str>, limits: Limits) -> Result<Vec<
         triples: Vec::new(),
         ids: HashSet::new(),
         labels: HashMap::new(),
+        guard,
     };
     let context = Context {
         base: base_iri.map(str::to_owned),
@@ -104,14 +122,15 @@ pub fn parse(input: &str, base_iri: Option<&str>, limits: Limits) -> Result<Vec<
     }
     Ok(parser.triples)
 }
-struct Parser<'a> {
+struct Parser<'a, G> {
     input: &'a str,
     limits: Limits,
     triples: Vec<Triple>,
     ids: HashSet<String>,
     labels: HashMap<String, BlankNode>,
+    guard: G,
 }
-impl Parser<'_> {
+impl<G: FnMut(&Triple) -> Result<(), String>> Parser<'_, G> {
     fn emit(
         &mut self,
         subject: NamedOrBlankNode,
@@ -122,7 +141,9 @@ impl Parser<'_> {
             return Err(Error::new("triple limit exceeded"));
         }
         let predicate = NamedNode::new(predicate).map_err(|e| Error::new(e.to_string()))?;
-        self.triples.push(Triple::new(subject, predicate, object));
+        let triple = Triple::new(subject, predicate, object);
+        (self.guard)(&triple).map_err(Error::new)?;
+        self.triples.push(triple);
         Ok(())
     }
     fn id(&mut self, value: &str, context: &Context) -> Result<NamedNode, Error> {
@@ -190,7 +211,7 @@ impl Parser<'_> {
     fn property_attributes(
         &mut self,
         subject: &NamedOrBlankNode,
-        attrs: &HashMap<String, String>,
+        attrs: &BTreeMap<String, String>,
         context: &Context,
     ) -> Result<(), Error> {
         for (name, value) in attrs {
@@ -371,8 +392,8 @@ impl Parser<'_> {
         Ok(head.into())
     }
 }
-fn attributes(node: &Element, context: &Context) -> Result<HashMap<String, String>, Error> {
-    let mut result = HashMap::new();
+fn attributes(node: &Element, context: &Context) -> Result<BTreeMap<String, String>, Error> {
+    let mut result = BTreeMap::new();
     for (name, value) in &node.attrs {
         // RDF/XML reserves names whose prefix, or unprefixed local name, starts with "xml".
         if name
