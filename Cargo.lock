@@ -34,7 +34,7 @@ version = "0.1.0"
 
 [[package]]
 name = "ermya-rdf-xml"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "oxrdf",
  "quick-xml",

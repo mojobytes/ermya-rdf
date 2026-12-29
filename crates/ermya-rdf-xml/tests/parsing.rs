@@ -1,4 +1,4 @@
-use ermya_rdf_xml::{Limits, parse, serialize};
+use ermya_rdf_xml::{Limits, parse, parse_with_guard, serialize};
 use oxrdf::{Literal, NamedNode, Term, Triple};
 const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 fn document(body: &str) -> String {
@@ -262,4 +262,40 @@ fn dtd_is_rejected_even_without_any_entity_use() {
     let input = format!("<!DOCTYPE rdf:RDF>{}", document(""));
     let error = parse(&input, None, Limits::default()).unwrap_err();
     assert!(error.message.contains("DTD"));
+}
+
+#[test]
+fn emits_property_attributes_in_expanded_name_order() {
+    let triples =
+        graph(r#"<rdf:Description rdf:about="urn:s" e:z="last" e:a="first" e:m="middle"/>"#);
+    let names = triples
+        .iter()
+        .map(|triple| triple.predicate.as_str())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        names,
+        [
+            "https://example.test/a",
+            "https://example.test/m",
+            "https://example.test/z"
+        ],
+    );
+}
+
+#[test]
+fn guard_rejection_stops_emission_without_returning_a_graph() {
+    let source = document(
+        r#"<rdf:Description rdf:about="urn:s"><e:a>one</e:a><e:b>two</e:b><e:c>three</e:c></rdf:Description>"#,
+    );
+    let mut seen = Vec::new();
+    let error = parse_with_guard(&source, None, Limits::default(), |triple| {
+        seen.push(triple.predicate.as_str().to_owned());
+        if seen.len() == 2 {
+            return Err("caller budget exhausted".into());
+        }
+        Ok(())
+    })
+    .unwrap_err();
+    assert_eq!(error.message, "caller budget exhausted");
+    assert_eq!(seen, ["https://example.test/a", "https://example.test/b"]);
 }

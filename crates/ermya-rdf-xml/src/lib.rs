@@ -7,7 +7,7 @@ mod serializer;
 mod xml;
 mod xml_literal;
 
-pub use parser::parse;
+pub use parser::{parse, parse_with_guard};
 pub use serializer::serialize;
 
 /// Resource limits enforced before accepting an entire graph or output.
